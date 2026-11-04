@@ -455,7 +455,7 @@ function latestIC(target,days,total,src,thaiSet){
   return null;
 }
 function mode(){return S.action==='sell'?(S.known==='send'?'forward':'reverse'):(S.known==='send'?'wealth':'wealthrev');}
-const TXN_LABEL={reduce:'ลดเงินบางส่วน',close:'ปิดบัญชี',reduceAll:'ลดเงินทั้งหมด'};
+const TXN_LABEL={reduce:'ลดเงิน',close:'ปิดบัญชี',reduceAll:'ลดเงินทั้งหมด'};
 function curTxn(){return S.action==='sell'?S.txn:(isSP(S.model)?S.swTxn:'reduce');}
 // ลดเงินทั้งหมด คิดเหมือนปิดบัญชี
 function txnAdj(t){return t==='reduce'?SETTINGS.adj.reduce:SETTINGS.adj.close;}
@@ -592,7 +592,7 @@ function syncControls(){
   // ปุ่มประเภทรายการ
   const txnOpts=sw?(sp?['reduce','reduceAll']:[]):(sp?['reduce','reduceAll','close']:['reduce','close']);
   const curT=sw?S.swTxn:S.txn;
-  $('selTxn').innerHTML=txnOpts.map(v=>`<option value="${v}">${TXN_LABEL[v]}</option>`).join('');
+  $('selTxn').innerHTML=txnOpts.map(v=>`<option value="${v}">${v==='reduce'&&sp?'ลดเงินบางส่วน':TXN_LABEL[v]}</option>`).join('');
   $('selTxn').value=curT; $('selAcct').value=S.acct;
   $('detRow').classList.toggle('two2',!sw);
   $('blkDetail').hidden=sw&&!sp;
