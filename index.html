@@ -125,6 +125,12 @@ button,input,select{font:inherit;color:inherit;}
 .dt .sub-label{margin-top:0;}
 .date-in{width:100%;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:15px;}
 .hint{font-size:12.5px;color:var(--ink-3);margin-top:6px;}
+.date-th{font-size:13px;font-weight:600;color:var(--ink);margin-top:6px;}
+.quick{display:flex;gap:6px;margin-top:8px;}
+.quick button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:3px 12px;font-size:12.5px;font-weight:500;color:var(--ink-2);cursor:pointer;}
+.quick button:hover{border-color:var(--ink-3);color:var(--ink);}
+.quick button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff;}
+.quick button:disabled{opacity:.4;cursor:not-allowed;}
 .hint.bad{color:var(--warn);font-weight:500;}
 
 /* ── ผลลัพธ์ ── */
@@ -135,6 +141,7 @@ button,input,select{font:inherit;color:inherit;}
 .answer .big small{font-size:19px;font-weight:600;color:var(--ink-2);}
 .answer .alt{font-size:17px;color:var(--ink-2);margin:4px 0 0;font-weight:500;}
 .answer .btn{flex-shrink:0;}
+.answer .btns{display:flex;gap:8px;flex-shrink:0;flex-wrap:wrap;}
 @media(max-width:760px){.answer{flex-direction:column;padding:20px;}}
 @media(max-width:600px){.answer .big{font-size:25px;}}
 
@@ -192,6 +199,16 @@ button,input,select{font:inherit;color:inherit;}
 .foot{padding:14px 28px 16px;border-top:1px solid var(--line);background:var(--soft);font-size:13px;color:var(--ink-2);}
 .foot ul{margin:4px 0 0;padding-left:18px;}
 .foot li{margin:2px 0;}
+.foot .key-note{margin:4px 0 0;font-weight:600;color:var(--ink);}
+.foot details{margin-top:6px;}
+.foot summary{cursor:pointer;color:var(--brand);font-weight:500;width:max-content;}
+
+/* มือถือ: แถบผลลัพธ์ติดล่างจอ แตะแล้วเลื่อนไปดูรายละเอียด */
+.peek{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;border:0;border-radius:14px;background:var(--ink);color:#fff;padding:12px 16px;text-align:left;box-shadow:0 8px 24px rgba(20,33,61,.3);cursor:pointer;}
+.peek small{display:block;font-size:12px;opacity:.75;font-weight:500;}
+.peek b{display:block;font-size:16px;font-weight:700;line-height:1.35;}
+.peek .go{font-size:13px;font-weight:600;white-space:nowrap;opacity:.9;}
+@media(min-width:951px){.peek{display:none !important;}}
 
 .empty{padding:56px 28px;text-align:center;color:var(--ink-2);}
 .empty strong{display:block;color:var(--ink);font-size:18px;margin-bottom:4px;}
@@ -282,6 +299,11 @@ button,input,select{font:inherit;color:inherit;}
         <div>
           <label class="sub-label" for="dateIn" id="dateLabel">วันที่ส่ง IC Request</label>
           <input type="date" id="dateIn" class="date-in">
+          <div class="date-th" id="dateTh"></div>
+          <div class="quick" id="quickDate">
+            <button type="button" data-d="0">วันนี้</button>
+            <button type="button" data-d="1">พรุ่งนี้</button>
+          </div>
         </div>
         <div id="cutoffWrap">
           <span class="sub-label">เวลาส่ง</span>
@@ -300,6 +322,8 @@ button,input,select{font:inherit;color:inherit;}
     </section>
   </div>
 </main>
+
+<button type="button" class="peek" id="peek" hidden></button>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
@@ -563,15 +587,26 @@ function render(){
     hint.textContent=extra||(max?`เลือกได้ถึง ${fmtShort(max)} ตามข้อมูลวันหยุดกองทุนที่มี`:'');
     hint.className=extra?'hint bad':'hint';
   }
-  if(prob||!S.model){LAST=null;$('slip').innerHTML=`<div class="empty"><strong>ยังคำนวณไม่ได้</strong>${prob||'ยังไม่มีข้อมูลโมเดล'}</div>`;return;}
+  syncDateExtras();
+  if(prob||!S.model){LAST=null;updatePeek();$('slip').innerHTML=`<div class="empty"><strong>ยังคำนวณไม่ได้</strong>${prob||'ยังไม่มีข้อมูลโมเดล'}</div>`;return;}
   const r=compute();LAST=r;
   $('slip').innerHTML=`<div id="capture">${answerHtml(r)}${notesHtml(r)}<div class="res-body">${stepsHtml(r)}${calendarHtml(r)}</div>${footHtml()}</div>`;
-  bindResult();
+  bindResult();updatePeek();
+}
+
+function syncDateExtras(){
+  $('dateTh').textContent=S.date?fmtThai(new Date(S.date+'T00:00:00')):'';
+  const {min,max}=getRange();
+  $('quickDate').querySelectorAll('button').forEach(b=>{
+    const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+Number(b.dataset.d));
+    const ds=toDateStr(d);b.dataset.v=ds;
+    b.disabled=d<min||(max&&d>max);b.setAttribute('aria-pressed',ds===S.date);
+  });
 }
 
 function answerHtml(r){
   const D=dn(S.dest),U='<u>คาดว่า</u> ';
-  const B='<button type="button" class="btn" id="saveBtn">บันทึกเป็นรูป</button>';
+  const B='<div class="btns" id="ansBtns"><button type="button" class="btn" id="copyBtn">คัดลอกข้อความ</button><button type="button" class="btn" id="saveBtn">บันทึกเป็นรูป</button></div>';
   if(r.mode==='forward')return `<div class="answer"><div><p class="lead">${U}ลูกค้าจะได้รับเงินเข้าบัญชี${S.acct==='collateral'?'หลักประกัน (-2)':' ATS'}</p><p class="big">${fmtThai(r.settle)}</p></div>${B}</div>`;
   if(r.mode==='wealth')return `<div class="answer"><div><p class="lead">${U}เงินจะเข้าลงทุนในโมเดล ${D}</p><p class="big">${fmtThai(r.invest)}</p></div>${B}</div>`;
   return `<div class="answer"><div><p class="lead"><u>แนะนำ</u>ให้ส่ง IC Request</p><p class="big">${fmtThai(r.ic)} <small>ก่อน 15:00</small></p><p class="alt">หรือ ${fmtThai(r.icAfter)} หลัง 15:00</p></div>${B}</div>`;
@@ -648,11 +683,12 @@ function calendarHtml(r){
 
 function footHtml(){
   const rd=SETTINGS.refDate?` ณ เดือน ${fmtMonth(new Date(SETTINGS.refDate+'T00:00:00'))}`:'';
-  return `<div class="foot"><strong>หมายเหตุ</strong><ul>
+  return `<div class="foot"><strong>หมายเหตุ</strong>
+    <p class="key-note">ข้อมูลเป็นเพียงการประมาณการ แนะนำตรวจสอบวัน Settlement จริงในระบบ FundConnext หลังจากระบบส่งคำสั่งเรียบร้อยแล้ว</p>
+    <details id="moreNotes"><summary>ดูเพิ่มเติม</summary><ul>
     <li>อ้างอิง Settlement Date และวันหยุดกองทุน จากสัดส่วนกองทุนในแต่ละโมเดล${rd}</li>
     <li>คำนวณจากกองทุนที่มี Settlement Date สูงสุดในแต่ละโมเดล</li>
-    <li>ผลลัพธ์จริงอาจคลาดเคลื่อนได้จากการปรับสัดส่วนกองทุน หรือเงื่อนไขการข้ามวันหยุดต่างประเทศที่แตกต่างกันไปในแต่ละ บลจ.</li>
-    <li><b>ข้อมูลเป็นเพียงการประมาณการ แนะนำตรวจสอบวัน Settlement จริงในระบบ FundConnext หลังจากระบบส่งคำสั่งเรียบร้อยแล้ว</b></li></ul></div>`;
+    <li>ผลลัพธ์จริงอาจคลาดเคลื่อนได้จากการปรับสัดส่วนกองทุน หรือเงื่อนไขการข้ามวันหยุดต่างประเทศที่แตกต่างกันไปในแต่ละ บลจ.</li></ul></details></div>`;
 }
 
 // กล่องรายละเอียดวันหยุด (ชี้เมาส์ หรือแตะบนมือถือ)
@@ -679,13 +715,48 @@ function bindResult(){
   $('saveBtn').addEventListener('click',async()=>{
     const b=$('saveBtn');b.disabled=true;b.textContent='กำลังบันทึก…';hideTip();
     try{
-      const c=await html2canvas($('capture'),{backgroundColor:'#ffffff',scale:2,ignoreElements:el=>el.id==='saveBtn'});
+      const c=await html2canvas($('capture'),{backgroundColor:'#ffffff',scale:2,ignoreElements:el=>el.id==='ansBtns',
+        onclone:doc=>{const d=doc.getElementById('moreNotes');if(d){d.open=true;d.querySelector('summary').remove();}}});
       const a=document.createElement('a');a.download='settlement_'+S.date+'.png';a.href=c.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();
       b.textContent='บันทึกแล้ว';
     }catch(e){b.textContent='บันทึกไม่สำเร็จ';}
     setTimeout(()=>{b.disabled=false;b.textContent='บันทึกเป็นรูป';},1800);
   });
+  $('copyBtn').addEventListener('click',async()=>{
+    const b=$('copyBtn'),t=copyText(LAST);
+    try{await navigator.clipboard.writeText(t);}
+    catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();}
+    b.textContent='คัดลอกแล้ว';setTimeout(()=>{b.textContent='คัดลอกข้อความ';},1800);
+  });
 }
+
+// ข้อความสั้นสำหรับวางใน LINE / อีเมล
+function copyText(r){
+  const sw=S.action==='switch',src=dn(S.model),D=dn(S.dest);
+  const L=[sw?`สับเปลี่ยนโมเดล ${src} → ${D}`:`รายการขาย ${src} (${curTxn()==='reduce'&&isSP(S.model)?'ลดเงินบางส่วน':TXN_LABEL[curTxn()]}, เข้าบัญชี${S.acct==='collateral'?'หลักประกัน (-2)':' ATS'})`];
+  const cut=r.icAfter?'ก่อน 15:00':`${S.cutoff==='before'?'ก่อน':'หลัง'} 15:00`;
+  L.push(`ส่ง IC Request: ${fmtThai(r.ic)} ${cut}${r.icAfter?` (หรือ ${fmtThai(r.icAfter)} หลัง 15:00)`:''}`);
+  L.push(`Transaction Date: ${fmtThai(r.txn)}`);
+  L.push(`${sw?'Settlement Date':'คาดว่าได้รับเงิน'}: ${fmtThai(r.settle)}`);
+  if(sw)L.push(`คาดว่าเข้าลงทุนในโมเดล ${D}: ${fmtThai(r.invest)}`);
+  L.push('*เป็นการประมาณการ ตรวจสอบวันจริงใน FundConnext หลังส่งคำสั่ง');
+  return L.join('\n');
+}
+
+// แถบผลลัพธ์ติดล่างจอ (มือถือ) ซ่อนเมื่อเห็นผลลัพธ์อยู่แล้ว
+let slipVisible=false;
+function peekText(r){
+  if(r.mode==='forward')return ['คาดว่าได้รับเงิน',fmtMid(r.settle)];
+  if(r.mode==='wealth')return [`คาดว่าเข้าลงทุนใน ${dn(S.dest)}`,fmtMid(r.invest)];
+  return ['แนะนำส่ง IC Request',`${fmtMid(r.ic)} ก่อน 15:00`];
+}
+function updatePeek(){
+  const pk=$('peek'),show=LAST&&!slipVisible&&!$('pageCalc').hidden;
+  pk.hidden=!show;
+  if(show){const [a,b]=peekText(LAST);pk.innerHTML=`<span><small>${a}</small><b>${b}</b></span><span class="go">ดูรายละเอียด ↓</span>`;}
+}
+new IntersectionObserver(es=>{slipVisible=es[0].isIntersecting;updatePeek();},{rootMargin:'0px 0px -120px 0px'}).observe($('slip'));
+$('peek').addEventListener('click',()=>$('resultCol').scrollIntoView({behavior:'smooth',block:'start'}));
 document.addEventListener('click',hideTip);
 window.addEventListener('scroll',hideTip,{passive:true});
 
@@ -693,7 +764,7 @@ window.addEventListener('scroll',hideTip,{passive:true});
 function showTab(t){
   const calc=t==='calc';
   $('tabOv').setAttribute('aria-selected',!calc);$('tabCalc').setAttribute('aria-selected',calc);
-  $('pageOv').hidden=calc;$('pageCalc').hidden=!calc;
+  $('pageOv').hidden=calc;$('pageCalc').hidden=!calc;updatePeek();
   window.scrollTo({top:0});
 }
 $('tabOv').addEventListener('click',()=>showTab('ov'));
@@ -707,6 +778,7 @@ $('ovModel').addEventListener('change',renderOvHol);
 $('selTxn').addEventListener('change',e=>{if(S.action==='sell')S.txn=e.target.value;else S.swTxn=e.target.value;render();});
 $('selAcct').addEventListener('change',e=>{S.acct=e.target.value;render();});
 $('dateIn').addEventListener('input',e=>{S.date=e.target.value;render();});
+$('quickDate').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;S.date=b.dataset.v;render();});
 $('selModel').addEventListener('change',e=>{S.model=e.target.value;render();});
 $('selDest').addEventListener('change',e=>{S.dest=e.target.value;render();});
 
