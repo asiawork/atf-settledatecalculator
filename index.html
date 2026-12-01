@@ -27,29 +27,35 @@ button,input,select{font:inherit;color:inherit;}
 :focus-visible{outline:2px solid var(--brand);outline-offset:2px;}
 @media (prefers-reduced-motion:reduce){*{transition:none !important;}}
 
-/* ── Header & tabs ── */
-.top{max-width:1180px;margin:0 auto;padding:24px 24px 0;}
+/* ── Header & แท็บ (แท็บแบบปุ่ม ให้รู้ว่ากดได้) ── */
+.top{max-width:1180px;margin:0 auto;padding:18px 24px 0;}
 .team{font-size:13px;font-weight:600;color:var(--brand);margin:0;}
 .title-row{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 24px;flex-wrap:wrap;}
 .top h1{margin:2px 0 0;font-size:26px;line-height:1.3;font-weight:700;letter-spacing:-.01em;}
 .top .sub{margin:2px 0 0;color:var(--ink-2);font-size:14.5px;}
+.head-right{display:flex;flex-direction:column;align-items:flex-end;gap:10px;}
+.head-rule{height:1px;background:var(--line);margin-top:12px;}
 .data-pill{display:flex;align-items:flex-start;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:7px 14px;font-size:12.5px;color:var(--ink-2);line-height:1.5;}
 .data-pill b{display:block;color:var(--ink);font-weight:600;}
 .data-pill i{width:8px;height:8px;border-radius:50%;background:var(--s3);flex-shrink:0;margin-top:6px;}
 .data-pill.fallback i{background:#D08700;}
-.tabs{display:flex;gap:4px;margin-top:18px;border-bottom:1px solid var(--line);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;}
+.tabs{display:flex;gap:4px;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;}
 .tabs::-webkit-scrollbar{display:none;}
-.tabs button{white-space:nowrap;}
-.tabs button{border:0;background:none;padding:10px 16px;font-size:15px;font-weight:600;color:var(--ink-3);cursor:pointer;border-bottom:3px solid transparent;}
-.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--brand);}
-.tabs button:hover{color:var(--ink);}
+.tabs button{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;border:0;border-radius:9px;padding:8px 14px;margin:0;font-size:14.5px;font-weight:600;color:var(--ink-2);background:transparent;cursor:pointer;}
+.tabs button:hover{background:var(--soft);color:var(--ink);}
+.tabs button[aria-selected="true"],.tabs button[aria-selected="true"]:hover{background:var(--ink);color:#fff;}
+@media(max-width:900px){
+  .head-right{align-items:stretch;width:100%;}
+  .tabs{overflow:visible;}
+  .tabs button{flex:1;justify-content:center;white-space:normal;text-align:center;font-size:13.5px;padding:8px;line-height:1.3;}
+}
 @media(max-width:700px){.top{padding:18px 16px 0;}.top h1{font-size:21px;}}
 
-.page{max-width:1180px;margin:0 auto;padding:20px 24px 56px;}
-@media(max-width:700px){.page{padding:14px 16px 40px;}}
+.page{max-width:1180px;margin:0 auto;padding:16px 24px 24px;}
+@media(max-width:700px){.page{padding:16px 16px 24px;}}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;}
 
-/* ── Overview ── */
+/* ── แท็บภาพรวม ── */
 .ov{display:grid;grid-template-columns:1.05fr 1fr;gap:20px;align-items:start;}
 @media(max-width:950px){.ov{grid-template-columns:1fr;}}
 .ov .card{padding:20px 22px;}
@@ -63,8 +69,6 @@ button,input,select{font:inherit;color:inherit;}
 .tn-table td:first-child,.tn-table th:first-child{text-align:left;font-weight:600;}
 .tn-table .grp{border-left:1px solid var(--line);}
 .tn-table .note{display:block;font-size:11.5px;font-weight:400;color:var(--ink-3);}
-.tn-table tr.on td{background:var(--s2-bg);}
-.tn-table td.hit{background:var(--s2);color:#fff;font-weight:700;}
 .foot-hint{font-size:12.5px;color:var(--ink-3);margin-top:10px;}
 .hol-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;}
 .hol-head select{padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:14px;}
@@ -75,28 +79,26 @@ button,input,select{font:inherit;color:inherit;}
 .tag{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:0 7px;margin:2px 4px 2px 0;font-size:12.5px;font-weight:500;}
 .tag.th{background:var(--th-bg);border-color:transparent;color:var(--th);font-weight:600;}
 .empty-row{color:var(--ink-3);font-size:13.5px;}
-.cta{display:flex;justify-content:center;margin-top:22px;}
-.btn-main{border:0;background:var(--brand);color:#fff;border-radius:12px;padding:12px 28px;font-size:15px;font-weight:600;cursor:pointer;}
-.btn-main:hover{background:#163070;}
 
-/* ── Calculator layout ── */
+/* ── แท็บคำนวณ: ฟอร์มซ้าย ผลลัพธ์ขวา ── */
 .calc{display:grid;grid-template-columns:360px 1fr;gap:24px;align-items:start;}
 @media(max-width:950px){.calc{grid-template-columns:1fr;}}
+/* ผลลัพธ์ค้างอยู่บนจอ เวลาเลื่อนดูฟอร์ม */
+@media(min-width:951px){#resultCol{position:sticky;top:16px;}}
 
-
-.rail{padding:6px 22px 22px;position:sticky;top:16px;counter-reset:step;}
-@media(max-width:950px){.rail{position:static;}}
-.blk{padding-top:18px;}
-.blk + .blk{border-top:1px solid var(--line);margin-top:18px;}
+.rail{padding:6px 22px 22px;}
+.blk{padding-top:14px;}
+.blk + .blk{border-top:1px solid var(--line);margin-top:14px;}
 .blk-title{display:flex;align-items:center;gap:9px;font-size:14.5px;font-weight:600;margin:0 0 10px;}
 .blk-title::before{content:attr(data-n);width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;}
 .sub-label{display:block;font-size:13px;font-weight:500;color:var(--ink-2);margin:10px 0 6px;}
 .sub-label:first-of-type{margin-top:0;}
 
 .seg{display:flex;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px;}
-.seg button{flex:1;border:0;background:transparent;border-radius:8px;padding:8px 6px;font-size:14px;font-weight:500;color:var(--ink-2);cursor:pointer;line-height:1.3;}
+.seg button{flex:1;border:0;background:transparent;border-radius:8px;padding:8px 6px;font-size:14px;font-weight:500;color:var(--ink-2);cursor:pointer;line-height:1.3;white-space:nowrap;}
 .seg button[aria-pressed="true"]{background:var(--ink);color:#fff;font-weight:600;}
 .seg button:not([aria-pressed="true"]):hover{background:#E8EDF4;}
+#segCutoff button{padding:8px 2px;font-size:13px;}
 
 .opts{display:flex;flex-direction:column;gap:8px;}
 .opt{display:flex;gap:10px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px;cursor:pointer;}
@@ -108,131 +110,7 @@ button,input,select{font:inherit;color:inherit;}
 .opt b{display:block;font-size:14.5px;font-weight:600;line-height:1.35;}
 .opt small{display:block;font-size:12.5px;color:var(--ink-3);}
 
-.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
-.chips button{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:7px 2px;font-size:12.5px;font-weight:600;cursor:pointer;}
-.chips button:hover{border-color:var(--ink-3);}
-.chips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff;}
-.chips.dest button[aria-pressed="true"]{background:var(--s4);border-color:var(--s4);}
-
-.date-in{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:15px;}
-.hint{font-size:12.5px;color:var(--ink-3);margin-top:6px;}
-.hint.bad{color:var(--warn);font-weight:500;}
-
-/* ── Result ── */
-.answer{padding:24px 28px 20px;border-bottom:1px solid var(--line);}
-.answer .lead{font-size:15px;color:var(--ink-2);margin:0;}
-.answer .lead u{text-decoration-thickness:2px;text-underline-offset:4px;color:var(--ink);font-weight:600;}
-.answer .big{font-size:32px;line-height:1.3;font-weight:700;margin:4px 0 0;letter-spacing:-.01em;}
-.answer .big small{font-size:19px;font-weight:600;color:var(--ink-2);}
-.answer .alt{font-size:17px;color:var(--ink-2);margin:4px 0 0;font-weight:500;}
-@media(max-width:600px){.answer{padding:20px;}.answer .big{font-size:25px;}}
-
-/* timeline: เลขในจุดตรงกับเลขในปฏิทิน */
-.tl{list-style:none;margin:0;padding:24px 28px 6px;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;}
-.tl li{position:relative;padding:0 14px 0 0;}
-.tl li:not(:last-child)::after{content:"";position:absolute;top:13px;left:34px;right:6px;height:2px;background:var(--line);}
-.tl .num{position:relative;z-index:1;width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;font-size:13.5px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px var(--surface);}
-.tl .what{font-size:13px;font-weight:600;color:var(--c);margin-top:10px;line-height:1.35;}
-.tl .when{font-size:15.5px;font-weight:600;line-height:1.4;margin-top:2px;}
-.tl .sub{font-size:13px;color:var(--ink-2);line-height:1.45;margin-top:1px;}
-.tl .tl-note{font-size:12.5px;line-height:1.5;color:var(--intl);background:var(--intl-bg);border-radius:8px;padding:6px 9px;margin-top:8px;}
-.tl li.hl .num{box-shadow:0 0 0 4px var(--surface),0 0 0 6px var(--c);}
-@media(max-width:760px){
-  .tl{grid-auto-flow:row;padding:20px 20px 4px;gap:0;}
-  .tl li{padding:0 0 18px 42px;}
-  .tl li:last-child{padding-bottom:6px;}
-  .tl .num{position:absolute;left:0;top:0;}
-  .tl li:not(:last-child)::after{top:30px;bottom:0;left:13px;right:auto;width:2px;height:auto;}
-  .tl .what{margin-top:2px;}
-}
-.st1{--c:var(--s1);} .st2{--c:var(--s2);} .st3{--c:var(--s3);} .st4{--c:var(--s4);}
-
-.notes{display:flex;flex-direction:column;gap:8px;padding:14px 28px 0;}
-@media(max-width:760px){.notes{padding:14px 20px 0;}}
-.note{font-size:13.5px;line-height:1.55;padding:9px 12px;border-radius:10px;}
-.note.red{background:var(--th-bg);color:var(--th);}
-.note.amb{background:var(--intl-bg);color:var(--intl);}
-
-/* calendar: ปฏิทินต่อเนื่องเฉพาะสัปดาห์ที่เกี่ยวข้อง */
-.cal-area{padding:20px 28px 24px;}
-@media(max-width:760px){.cal-area{padding:16px 20px 20px;}}
-.cal-head{display:flex;justify-content:space-between;align-items:flex-end;gap:8px 20px;flex-wrap:wrap;margin-bottom:10px;}
-.cal-head h3{margin:0;font-size:15px;font-weight:600;}
-.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--ink-2);align-items:center;}
-.key span{display:inline-flex;align-items:center;gap:6px;}
-.sw{width:16px;height:16px;border-radius:4px;display:inline-block;}
-.sw.th{background:var(--th-bg);box-shadow:inset 0 0 0 1px #F3B8B2;}
-.sw.intl{background:repeating-linear-gradient(135deg,var(--intl-bg) 0 3px,#F2D27F 3px 6px);}
-.sw.wk{border:1px dashed #C3CBD8;}
-.key .tip-hint{color:var(--ink-3);}
-.cal{max-width:640px;}
-.cal .g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;font-size:13.5px;}
-.cal .dow{text-align:center;color:var(--ink-3);font-size:11.5px;padding-bottom:2px;}
-.cal .d{height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:8px;position:relative;color:var(--ink);line-height:1.1;}
-.cal .d .mo{font-size:10px;font-weight:600;color:var(--ink-3);}
-.cal .d.wk{color:#A9B3C4;background:transparent;}
-.cal .d.th{background:var(--th-bg);color:var(--th);font-weight:600;cursor:pointer;}
-.cal .d.intl{background:repeating-linear-gradient(135deg,var(--intl-bg) 0 4px,#F6DE9A 4px 8px);color:var(--intl);font-weight:600;cursor:pointer;}
-.cal .d.mk{background:var(--c);color:#fff;font-weight:700;}
-.cal .d.mk .mo{color:rgba(255,255,255,.8);}
-.cal .d.bold{font-weight:800;color:var(--s1);}
-.cal .d .badge{position:absolute;top:-6px;right:-6px;width:17px;height:17px;border-radius:50%;background:var(--surface);color:var(--c);box-shadow:0 0 0 2px var(--c);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;}
-.cal .d.focus{outline:3px solid var(--c);outline-offset:2px;}
-.tip{position:absolute;z-index:20;max-width:260px;background:var(--ink);color:#fff;font-size:12.5px;line-height:1.5;padding:8px 10px;border-radius:8px;box-shadow:0 6px 18px rgba(20,33,61,.25);pointer-events:none;}
-.tip b{display:block;font-weight:600;}
-
-.actions{display:flex;gap:10px;padding:16px 28px 20px;flex-wrap:wrap;border-top:1px solid var(--line);}
-@media(max-width:760px){.actions{padding:14px 20px 18px;}}
-.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 16px;font-size:14px;font-weight:500;cursor:pointer;}
-.btn:hover{border-color:var(--ink-3);}
-
-.foot{padding:16px 28px 20px;border-top:1px solid var(--line);background:var(--soft);font-size:13px;color:var(--ink-2);}
-.foot ul{margin:4px 0 0;padding-left:18px;}
-.foot li{margin:2px 0;}
-@media(max-width:760px){.foot{padding:16px 20px;}}
-
-.empty{padding:56px 28px;text-align:center;color:var(--ink-2);}
-.empty strong{display:block;color:var(--ink);font-size:18px;margin-bottom:4px;}
-
-/* ── v7: timeline แนวตั้งคู่ปฏิทิน (ระยะห่างเท่าเวอร์ชันก่อน) ── */
-.chips button:disabled{background:var(--soft);color:#B7C0CF;border-style:dashed;cursor:not-allowed;}
-.answer{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;}
-.answer .btn{flex-shrink:0;}
-.res-body{display:grid;grid-template-columns:280px 1fr;gap:28px;padding:22px 28px 24px;align-items:start;}
-.tl{display:block;padding:0;}
-.tl li{padding:0 0 20px 44px;}
-.tl li:last-child{padding-bottom:0;}
-.tl .num{position:absolute;left:0;top:0;}
-.tl li:not(:last-child)::after{top:32px;bottom:4px;left:13px;right:auto;width:2px;height:auto;}
-.tl .what{margin-top:2px;}
-.tl .tl-note{padding:8px 10px;margin-top:8px;}
-.tl .tl-note b{display:block;font-weight:600;margin-bottom:2px;}
-.info{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;background:var(--intl);color:#fff;font-size:11px;font-weight:700;font-style:normal;margin-left:5px;cursor:pointer;vertical-align:1px;}
-.cal-area{padding:0;}
-.cal-head{flex-direction:column;align-items:flex-start;gap:6px;}
-.cal{max-width:none;}
-@media(max-width:1100px){.res-body{grid-template-columns:1fr;}}
-/* ระยะห่างพอดี ไม่แน่นเกิน */
-.top{padding-top:18px;}
-.tabs{margin-top:12px;}
-.page{padding-top:16px;}
-.calc{grid-template-columns:360px 1fr;}
-.blk{padding-top:14px;}
-.blk + .blk{margin-top:14px;}
-.dt{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end;}
-.dt.one{grid-template-columns:1fr;}
-.dt .sub-label{margin-top:0;}
-.seg button{white-space:nowrap;}
-.answer{padding:20px 28px 16px;}
-.foot{padding:14px 28px 16px;}
-
-@media(max-width:950px){.calc{grid-template-columns:1fr;}}
-@media(max-width:760px){.answer{flex-direction:column;padding:20px;}.res-body{padding:18px 20px 20px;}}
-/* ── late overrides ── */
-#dtRow>*{min-width:0;}
-#segCutoff button{padding:8px 4px;font-size:13.5px;}
-.date-in{min-width:0;}
-.sel{width:100%;padding:9px 34px 9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%234A5872' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center;appearance:none;-webkit-appearance:none;font-size:15px;font-weight:600;color:var(--ink);cursor:pointer;}
+.sel{width:100%;padding:9px 30px 9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%234A5872' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 10px center;appearance:none;-webkit-appearance:none;font-size:14.5px;font-weight:600;color:var(--ink);cursor:pointer;}
 .sel:hover{border-color:var(--ink-3);}
 .sel.dest{border-color:var(--s4);color:var(--s4);}
 .mrow{display:grid;grid-template-columns:1fr;gap:8px;align-items:end;}
@@ -240,30 +118,81 @@ button,input,select{font:inherit;color:inherit;}
 .mrow.two{grid-template-columns:1fr auto 1fr;}
 .mrow>div{min-width:0;}
 .mrow .arrow{font-size:18px;color:var(--ink-3);padding-bottom:8px;}
-/* ผลลัพธ์ค้างอยู่บนจอ เวลาเลื่อนดูฟอร์ม */
-.rail{position:static;}
-@media(min-width:951px){#resultCol{position:sticky;top:16px;}}
-@media(min-width:951px){.rail{position:static;}}
-.title-row{align-items:flex-end;}
-.head-right{display:flex;flex-direction:column;align-items:flex-end;gap:10px;}
-.head-right .tabs{margin:0;border-bottom:0;}
-.head-right .tabs button{padding:6px 14px;}
-.head-rule{height:1px;background:var(--line);}
-.page{padding-bottom:24px;}
-@media(max-width:900px){.head-right{align-items:stretch;width:100%;}}
-.sel{padding-right:30px;background-position:right 10px center;font-size:14.5px;}
-#dtRow{align-items:start;gap:10px;}
-#dtRow .sub-label{margin-top:0;}
-#segCutoff button{padding:8px 2px;font-size:13px;}
-.cal .d .lbl{font-size:10px;font-weight:600;line-height:1.1;margin-top:2px;opacity:.95;white-space:nowrap;}
-.cal .d.mk{height:auto;min-height:46px;}
-/* แท็บแบบปุ่ม ให้รู้ว่ากดได้ */
-.head-right .tabs{display:flex;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px;}
-.head-right .tabs button{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:9px;padding:8px 14px;font-size:14.5px;font-weight:600;color:var(--ink-2);background:transparent;cursor:pointer;margin:0;}
-.head-right .tabs button:hover{background:var(--soft);color:var(--ink);}
-.head-right .tabs button[aria-selected="true"],.head-right .tabs button[aria-selected="true"]:hover{background:var(--ink);color:#fff;}
-.head-rule{margin-top:12px;}
-@media(max-width:900px){.head-right .tabs{overflow:visible;}.head-right .tabs button{flex:1;justify-content:center;white-space:normal;text-align:center;font-size:13.5px;padding:8px 8px;line-height:1.3;}}
+
+.dt{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start;}
+.dt.one{grid-template-columns:1fr;}
+.dt>*{min-width:0;}
+.dt .sub-label{margin-top:0;}
+.date-in{width:100%;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:15px;}
+.hint{font-size:12.5px;color:var(--ink-3);margin-top:6px;}
+.hint.bad{color:var(--warn);font-weight:500;}
+
+/* ── ผลลัพธ์ ── */
+.answer{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:20px 28px 16px;border-bottom:1px solid var(--line);}
+.answer .lead{font-size:15px;color:var(--ink-2);margin:0;}
+.answer .lead u{text-decoration-thickness:2px;text-underline-offset:4px;color:var(--ink);font-weight:600;}
+.answer .big{font-size:32px;line-height:1.3;font-weight:700;margin:4px 0 0;letter-spacing:-.01em;}
+.answer .big small{font-size:19px;font-weight:600;color:var(--ink-2);}
+.answer .alt{font-size:17px;color:var(--ink-2);margin:4px 0 0;font-weight:500;}
+.answer .btn{flex-shrink:0;}
+@media(max-width:760px){.answer{flex-direction:column;padding:20px;}}
+@media(max-width:600px){.answer .big{font-size:25px;}}
+
+.notes{display:flex;flex-direction:column;gap:8px;padding:14px 28px 0;}
+@media(max-width:760px){.notes{padding:14px 20px 0;}}
+.note{font-size:13.5px;line-height:1.55;padding:9px 12px;border-radius:10px;}
+.note.red{background:var(--th-bg);color:var(--th);}
+.note.amb{background:var(--intl-bg);color:var(--intl);}
+
+/* timeline แนวตั้ง (ซ้าย) คู่ปฏิทิน (ขวา) */
+.res-body{display:grid;grid-template-columns:280px 1fr;gap:28px;padding:22px 28px 24px;align-items:start;}
+@media(max-width:1100px){.res-body{grid-template-columns:1fr;}}
+@media(max-width:760px){.res-body{padding:18px 20px 20px;}}
+.tl{list-style:none;margin:0;padding:0;}
+.tl li{position:relative;padding:0 0 20px 44px;}
+.tl li:last-child{padding-bottom:0;}
+.tl li:not(:last-child)::after{content:"";position:absolute;top:32px;bottom:4px;left:13px;width:2px;background:var(--line);}
+.tl .num{position:absolute;left:0;top:0;z-index:1;width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;font-size:13.5px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px var(--surface);}
+.tl .what{font-size:13px;font-weight:600;color:var(--c);margin-top:2px;line-height:1.35;}
+.tl .when{font-size:15.5px;font-weight:600;line-height:1.4;margin-top:2px;}
+.tl .sub{font-size:13px;color:var(--ink-2);line-height:1.45;margin-top:1px;}
+.tl .tl-note{font-size:12.5px;line-height:1.5;color:var(--intl);background:var(--intl-bg);border-radius:8px;padding:8px 10px;margin-top:8px;}
+.tl .tl-note b{display:block;font-weight:600;margin-bottom:2px;}
+.tl li.hl .num{box-shadow:0 0 0 4px var(--surface),0 0 0 6px var(--c);}
+.st1{--c:var(--s1);} .st2{--c:var(--s2);} .st3{--c:var(--s3);} .st4{--c:var(--s4);}
+.info{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;background:var(--intl);color:#fff;font-size:11px;font-weight:700;font-style:normal;margin-left:5px;cursor:pointer;vertical-align:1px;}
+
+/* ปฏิทินต่อเนื่องเฉพาะสัปดาห์ที่เกี่ยวข้อง */
+.cal-head{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
+.cal-head h3{margin:0;font-size:15px;font-weight:600;}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--ink-2);align-items:center;}
+.key span{display:inline-flex;align-items:center;gap:6px;}
+.sw{width:16px;height:16px;border-radius:4px;display:inline-block;}
+.sw.th{background:var(--th-bg);box-shadow:inset 0 0 0 1px #F3B8B2;}
+.sw.intl{background:repeating-linear-gradient(135deg,var(--intl-bg) 0 3px,#F2D27F 3px 6px);}
+.key .tip-hint{color:var(--ink-3);}
+.cal .g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;font-size:13.5px;}
+.cal .dow{text-align:center;color:var(--ink-3);font-size:11.5px;padding-bottom:2px;}
+.cal .d{height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:8px;position:relative;color:var(--ink);line-height:1.1;}
+.cal .d .mo{font-size:10px;font-weight:600;color:var(--ink-3);}
+.cal .d.wk{color:#A9B3C4;background:transparent;}
+.cal .d.th{background:var(--th-bg);color:var(--th);font-weight:600;cursor:pointer;}
+.cal .d.intl{background:repeating-linear-gradient(135deg,var(--intl-bg) 0 4px,#F6DE9A 4px 8px);color:var(--intl);font-weight:600;cursor:pointer;}
+.cal .d.mk{height:auto;min-height:46px;background:var(--c);color:#fff;font-weight:700;}
+.cal .d.mk .mo{color:rgba(255,255,255,.8);}
+.cal .d.focus{outline:3px solid var(--c);outline-offset:2px;}
+.tip{position:absolute;z-index:20;max-width:260px;background:var(--ink);color:#fff;font-size:12.5px;line-height:1.5;padding:8px 10px;border-radius:8px;box-shadow:0 6px 18px rgba(20,33,61,.25);pointer-events:none;}
+.tip b{display:block;font-weight:600;}
+
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 16px;font-size:14px;font-weight:500;cursor:pointer;}
+.btn:hover{border-color:var(--ink-3);}
+
+.foot{padding:14px 28px 16px;border-top:1px solid var(--line);background:var(--soft);font-size:13px;color:var(--ink-2);}
+.foot ul{margin:4px 0 0;padding-left:18px;}
+.foot li{margin:2px 0;}
+
+.empty{padding:56px 28px;text-align:center;color:var(--ink-2);}
+.empty strong{display:block;color:var(--ink);font-size:18px;margin-bottom:4px;}
 </style>
 </head>
 <body>
@@ -525,16 +454,14 @@ function dateProblem(){
 }
 
 // ══ แท็บภาพรวม ═══════════════════════════════════════════════════════════
-function tnTableHtml(highlight){
+function tnTableHtml(){
   const A=SETTINGS.adj;
-  let col=-1;
-  if(highlight){const t=curTxn()==='reduce'?'reduce':'close';col=S.action==='switch'?(t==='reduce'?0:1):{'collateral-reduce':0,'collateral-close':1,'ats-reduce':2,'ats-close':3}[`${S.acct}-${t}`];}
   let h=`<table class="tn-table"><thead><tr><th rowspan="2" style="vertical-align:bottom;">โมเดล</th><th colspan="2" class="grp">หลักประกัน (-2)</th><th colspan="2" class="grp">ATS</th></tr><tr><th class="grp">ลดเงิน</th><th>ปิดบัญชี</th><th class="grp">ลดเงิน</th><th>ปิดบัญชี</th></tr></thead><tbody>`;
   Object.keys(SETTINGS.models).forEach(m=>{
-    const tn=SETTINGS.models[m],on=highlight&&m===S.model;
+    const tn=SETTINGS.models[m];
     const cells=[tn+A.reduce+A.collateral,tn+A.close+A.collateral,tn+A.reduce+A.ats,tn+A.close+A.ats];
     const sp=isSP(m)?'<span class="note">ลดเงินทั้งหมด = ปิดบัญชี</span>':'';
-    h+=`<tr class="${on?'on':''}"><td>${dn(m)}${sp}</td>${cells.map((v,i)=>`<td class="${i%2===0?'grp ':''}${on&&i===col?'hit':''}">T+${v}</td>`).join('')}</tr>`;
+    h+=`<tr><td>${dn(m)}${sp}</td>${cells.map((v,i)=>`<td${i%2===0?' class="grp"':''}>T+${v}</td>`).join('')}</tr>`;
   });
   return h+'</tbody></table>';
 }
@@ -545,7 +472,7 @@ function overviewMonths(){
   return [...set];
 }
 function renderOverview(){
-  $('ovTn').innerHTML=tnTableHtml(false);
+  $('ovTn').innerHTML=tnTableHtml();
   const sel=$('ovMonth'),prev=sel.value,list=overviewMonths();
   sel.innerHTML=list.map(k=>{const [y,m]=k.split('-');return `<option value="${k}">${TH_MON[+m-1]} ${+y+543}</option>`;}).join('');
   if(list.includes(prev))sel.value=prev;
@@ -668,7 +595,6 @@ const STEP_ICON={
   3:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',
   4:'<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>'
 };
-const CAL_LABEL={1:'ส่ง IC',2:'T',3:'เงินเข้า',4:'ลงทุน'};
 const icon=n=>`<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${STEP_ICON[n]}</svg>`;
 function stepsHtml(r){
   return '<ol class="tl">'+stepList(r).map(s=>`<li class="st${s.n}" data-step="${s.n}" tabindex="0"><span class="num">${icon(s.n)}</span><div class="what">${s.what}</div><div class="when">${s.when}</div>${s.sub?`<div class="sub">${s.sub}</div>`:''}${s.note?`<div class="tl-note">${s.note}</div>`:''}</li>`).join('')+'</ol>';
@@ -689,7 +615,6 @@ function calendarHtml(r){
   const marks={};
   const put=(d,n)=>{if(d)marks[toDateStr(d)]=n;};
   put(r.ic,1);put(r.txn,2);put(r.settle,3);put(r.invest,4);
-  const boldDay=r.icAfter?toDateStr(r.icAfter):'';
   const all=[r.icAfter,r.ic,r.txn,r.settle,r.invest].filter(Boolean);
   const first=new Date(Math.min(...all)),last=new Date(Math.max(...all));
   const start=new Date(first);start.setDate(start.getDate()-start.getDay());
@@ -703,14 +628,14 @@ function calendarHtml(r){
     <span class="tip-hint">ชี้หรือแตะวันหยุดเพื่อดูรายละเอียด</span>
   </div></div><div class="cal"><div class="g">`+['อา','จ','อ','พ','พฤ','ศ','ส'].map(x=>`<div class="dow">${x}</div>`).join('');
   for(let d=new Date(start);d<=end;d.setDate(d.getDate()+1)){
-    const ds=toDateStr(d);let c='d',tip='',st='',badge='';
+    const ds=toDateStr(d);let c='d',tip='',st='';
     const showMo=d.getDate()===1||ds===toDateStr(start);
     if(isWeekend(d))c+=' wk';
     else if(thai.has(ds)){c+=' th';tip='วันหยุดสถาบันการเงินไทย|';}
     else if(intl.has(ds)){c+=' intl';tip=`วันหยุดกองทุนในโมเดล ${dn(S.model)}|${(fm[ds]||[]).join(', ')}`;}
     const n=marks[ds];
-    if(n){c+=` mk st${n}`;st=` data-step="${n}"`;badge='';}
-    h+=`<div class="${c}"${st}${tip?` data-tip="${tip}"`:''}>${showMo?`<span class="mo">${TH_MO[d.getMonth()]}</span>`:''}${d.getDate()}${badge}</div>`;
+    if(n){c+=` mk st${n}`;st=` data-step="${n}"`;}
+    h+=`<div class="${c}"${st}${tip?` data-tip="${tip}"`:''}>${showMo?`<span class="mo">${TH_MO[d.getMonth()]}</span>`:''}${d.getDate()}</div>`;
   }
   return h+'</div></div></div>';
 }
