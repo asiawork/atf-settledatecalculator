@@ -126,11 +126,6 @@ button,input,select{font:inherit;color:inherit;}
 .date-in{width:100%;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:15px;}
 .hint{font-size:12.5px;color:var(--ink-3);margin-top:6px;}
 .date-th{font-size:13px;font-weight:600;color:var(--ink);margin-top:6px;}
-.quick{display:flex;gap:6px;margin-top:8px;}
-.quick button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:3px 12px;font-size:12.5px;font-weight:500;color:var(--ink-2);cursor:pointer;}
-.quick button:hover{border-color:var(--ink-3);color:var(--ink);}
-.quick button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff;}
-.quick button:disabled{opacity:.4;cursor:not-allowed;}
 .hint.bad{color:var(--warn);font-weight:500;}
 
 /* ── ผลลัพธ์ ── */
@@ -300,10 +295,6 @@ button,input,select{font:inherit;color:inherit;}
           <label class="sub-label" for="dateIn" id="dateLabel">วันที่ส่ง IC Request</label>
           <input type="date" id="dateIn" class="date-in">
           <div class="date-th" id="dateTh"></div>
-          <div class="quick" id="quickDate">
-            <button type="button" data-d="0">วันนี้</button>
-            <button type="button" data-d="1">พรุ่งนี้</button>
-          </div>
         </div>
         <div id="cutoffWrap">
           <span class="sub-label">เวลาส่ง</span>
@@ -596,12 +587,6 @@ function render(){
 
 function syncDateExtras(){
   $('dateTh').textContent=S.date?fmtThai(new Date(S.date+'T00:00:00')):'';
-  const {min,max}=getRange();
-  $('quickDate').querySelectorAll('button').forEach(b=>{
-    const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+Number(b.dataset.d));
-    const ds=toDateStr(d);b.dataset.v=ds;
-    b.disabled=d<min||(max&&d>max);b.setAttribute('aria-pressed',ds===S.date);
-  });
 }
 
 function answerHtml(r){
@@ -778,7 +763,6 @@ $('ovModel').addEventListener('change',renderOvHol);
 $('selTxn').addEventListener('change',e=>{if(S.action==='sell')S.txn=e.target.value;else S.swTxn=e.target.value;render();});
 $('selAcct').addEventListener('change',e=>{S.acct=e.target.value;render();});
 $('dateIn').addEventListener('input',e=>{S.date=e.target.value;render();});
-$('quickDate').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;S.date=b.dataset.v;render();});
 $('selModel').addEventListener('change',e=>{S.model=e.target.value;render();});
 $('selDest').addEventListener('change',e=>{S.dest=e.target.value;render();});
 
