@@ -143,6 +143,8 @@ button,input,select{font:inherit;color:inherit;}
 .note{font-size:13.5px;line-height:1.55;padding:9px 12px;border-radius:10px;}
 .note.red{background:var(--th-bg);color:var(--th);}
 .note.amb{background:var(--intl-bg);color:var(--intl);}
+.note.warn{display:flex;align-items:center;gap:8px;}
+.note .bang{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--th);color:#fff;font-size:12px;font-weight:700;font-style:normal;flex-shrink:0;}
 
 /* timeline แนวตั้ง (ซ้าย) คู่ปฏิทิน (ขวา) */
 .res-body{display:grid;grid-template-columns:280px 1fr;gap:28px;padding:22px 28px 24px;align-items:start;}
@@ -419,6 +421,9 @@ function compute(){
     r.ic=latestIC(r.settle,A.before,total,src,thaiSet);
     r.icAfter=latestIC(r.settle,A.after,total,src,thaiSet);
     setTxn(txnFrom(r.ic,A.before,src,thaiSet));
+    // วันส่ง IC ที่แนะนำผ่านไปแล้วหรือยัง (เทียบเวลาเครื่องผู้ใช้: ก่อน 15:00 ยังส่งวันนี้ได้)
+    const now=new Date(),t=toDateStr(now),icS=toDateStr(r.ic),aS=r.icAfter?toDateStr(r.icAfter):'';
+    r.icPassed=!(icS>t||(icS===t&&now.getHours()<15))&&!(aS>=t);
   }
   if(sw){
     const ds=toDateStr(r.invest);
@@ -602,6 +607,7 @@ function stepsHtml(r){
 
 function notesHtml(r){
   const n=[];
+  if(r.icPassed)n.push(`<div class="note red warn"><i class="bang" aria-hidden="true">!</i><span><b>หมายเหตุ:</b> วันส่ง IC Request ผ่านไปแล้ว</span></div>`);
   if(r.shifted)n.push(`<div class="note red">วันที่เลือก (${fmtThai(r.input)}) เป็นวันหยุด ระบบเลื่อนเป็นวันทำการถัดไปให้</div>`);
   const end=SETTINGS.coverEnd;
   if(end&&[r.ic,r.icAfter,r.txn,r.settle,r.invest].some(d=>d&&d>end))
