@@ -399,6 +399,8 @@ const TXN_LABEL={reduce:'ลดเงิน',close:'ปิดบัญชี',re
 function curTxn(){return S.action==='sell'?S.txn:(isSP(S.model)?S.swTxn:'reduce');}
 // ลดเงินทั้งหมด คิดเหมือนปิดบัญชี
 function txnAdj(t){return t==='reduce'?SETTINGS.adj.reduce:SETTINGS.adj.close;}
+// ข้อยกเว้น: FIXEDSP ลดเงินบางส่วน เข้า ATS ไม่บวกวัน ATS (ได้ T+1)
+function atsAdj(m,t){return isSP(m)&&t==='reduce'?0:SETTINGS.adj.ats;}
 
 // ── Compute ──────────────────────────────────────────────────────────────
 function compute(){
@@ -410,7 +412,7 @@ function compute(){
   const r={mode:M,input,txnType:curTxn()};
   const sw=M==='wealth'||M==='wealthrev';
   // สับเปลี่ยน = เข้าบัญชีหลักประกันเสมอ (FIXEDSP เลือก ลดเงินทั้งหมด ได้)
-  const total=SETTINGS.models[S.model]+(sw?txnAdj(r.txnType)+A.collateral:txnAdj(S.txn)+(S.acct==='collateral'?A.collateral:A.ats));
+  const total=SETTINGS.models[S.model]+(sw?txnAdj(r.txnType)+A.collateral:txnAdj(S.txn)+(S.acct==='collateral'?A.collateral:atsAdj(S.model,S.txn)));
   r.total=total;
   const setTxn=t=>{r.txn=t.txn;r.txnLast=t.txnLast;
     if(toDateStr(t.txn)!==toDateStr(t.txnLast))r.txnFunds=(SETTINGS.holidayFunds[S.model]||{})[toDateStr(t.txn)]||[];};
@@ -473,7 +475,7 @@ function tnTableHtml(){
   let h=`<table class="tn-table"><thead><tr><th rowspan="2" style="vertical-align:bottom;">โมเดล</th><th colspan="2" class="grp">หลักประกัน (-2)</th><th colspan="2" class="grp">ATS</th></tr><tr><th class="grp">ลดเงิน</th><th>ปิดบัญชี</th><th class="grp">ลดเงิน</th><th>ปิดบัญชี</th></tr></thead><tbody>`;
   Object.keys(SETTINGS.models).forEach(m=>{
     const tn=SETTINGS.models[m];
-    const cells=[tn+A.reduce+A.collateral,tn+A.close+A.collateral,tn+A.reduce+A.ats,tn+A.close+A.ats];
+    const cells=[tn+A.reduce+A.collateral,tn+A.close+A.collateral,tn+A.reduce+atsAdj(m,'reduce'),tn+A.close+A.ats];
     const sp=isSP(m)?'<span class="note">ลดเงินทั้งหมด = ปิดบัญชี</span>':'';
     h+=`<tr><td>${dn(m)}${sp}</td>${cells.map((v,i)=>`<td${i%2===0?' class="grp"':''}>T+${v}</td>`).join('')}</tr>`;
   });
