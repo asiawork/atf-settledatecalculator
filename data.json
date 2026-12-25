@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-01",
- "source": "portfolioweight.xlsx",
+ "updated": "2026-12-25",
+ "source": "Model_Holiday_Settlement.xlsx",
  "coverStart": "2026-12-01",
- "coverEnd": "2026-12-31",
+ "coverEnd": "2027-02-28",
  "adj": {
   "before": 1,
   "after": 2,
@@ -54,6 +54,15 @@
     ],
     "2026-12-28": [
      "UGIS-N"
+    ],
+    "2027-01-01": [
+     "UGIS-N"
+    ],
+    "2027-01-18": [
+     "UGIS-N"
+    ],
+    "2027-02-15": [
+     "UGIS-N"
     ]
    }
   },
@@ -76,7 +85,10 @@
      "SCBGOLD"
     ],
     "2026-12-16": [
+     "BCAP-USL",
+     "BCAP-USND100",
      "SCBKEQTG",
+     "B-BHARATA",
      "SCBGOLD"
     ],
     "2026-12-23": [
@@ -114,6 +126,51 @@
      "UOBSGC",
      "SCBKEQTG",
      "B-BHARATA",
+     "SCBGOLD"
+    ],
+    "2027-01-01": [
+     "ES-US500",
+     "UOBSGC",
+     "SCBKEQTG",
+     "SCBGOLD"
+    ],
+    "2027-01-18": [
+     "K-SEMQ",
+     "ES-US500",
+     "SCBKEQTG",
+     "SCBGOLD"
+    ],
+    "2027-02-05": [
+     "UOBSGC",
+     "SCBGOLD"
+    ],
+    "2027-02-06": [
+     "UOBSGC"
+    ],
+    "2027-02-07": [
+     "UOBSGC"
+    ],
+    "2027-02-08": [
+     "UOBSGC"
+    ],
+    "2027-02-09": [
+     "UOBSGC"
+    ],
+    "2027-02-10": [
+     "UOBSGC"
+    ],
+    "2027-02-11": [
+     "UOBSGC"
+    ],
+    "2027-02-15": [
+     "K-SEMQ",
+     "ES-US500",
+     "SCBKEQTG",
+     "SCBGOLD"
+    ],
+    "2027-02-22": [
+     "ES-US500",
+     "SCBKEQTG",
      "SCBGOLD"
     ]
    }
@@ -137,7 +194,10 @@
      "SCBGOLD"
     ],
     "2026-12-16": [
+     "BCAP-USL",
+     "BCAP-USND100",
      "SCBKEQTG",
+     "B-BHARATA",
      "SCBGOLD"
     ],
     "2026-12-23": [
@@ -178,6 +238,62 @@
      "SCBKEQTG",
      "B-BHARATA",
      "SCBGOLD"
+    ],
+    "2027-01-01": [
+     "ES-US500",
+     "UOBSGC",
+     "SCBKEQTG",
+     "SCBGOLD"
+    ],
+    "2027-01-11": [
+     "K-JPX-A(A)"
+    ],
+    "2027-01-18": [
+     "K-SEMQ",
+     "ES-US500",
+     "K-USXNDQ-A(A)",
+     "K-JPX-A(A)",
+     "SCBKEQTG",
+     "SCBGOLD"
+    ],
+    "2027-02-05": [
+     "UOBSGC",
+     "SCBGOLD"
+    ],
+    "2027-02-06": [
+     "UOBSGC"
+    ],
+    "2027-02-07": [
+     "UOBSGC"
+    ],
+    "2027-02-08": [
+     "UOBSGC"
+    ],
+    "2027-02-09": [
+     "UOBSGC"
+    ],
+    "2027-02-10": [
+     "UOBSGC"
+    ],
+    "2027-02-11": [
+     "K-JPX-A(A)",
+     "UOBSGC"
+    ],
+    "2027-02-15": [
+     "K-SEMQ",
+     "ES-US500",
+     "K-USXNDQ-A(A)",
+     "K-JPX-A(A)",
+     "SCBKEQTG",
+     "SCBGOLD"
+    ],
+    "2027-02-22": [
+     "ES-US500",
+     "SCBKEQTG",
+     "SCBGOLD"
+    ],
+    "2027-02-23": [
+     "K-JPX-A(A)"
     ]
    }
   },
@@ -200,7 +316,10 @@
      "SCBGOLD"
     ],
     "2026-12-16": [
+     "BCAP-USL",
+     "BCAP-USND100",
      "SCBKEQTG",
+     "B-BHARATA",
      "SCBGOLD"
     ],
     "2026-12-23": [
@@ -241,6 +360,62 @@
      "SCBKEQTG",
      "B-BHARATA",
      "SCBGOLD"
+    ],
+    "2027-01-01": [
+     "ES-US500",
+     "UOBSGC",
+     "SCBKEQTG",
+     "SCBGOLD"
+    ],
+    "2027-01-11": [
+     "K-JPX-A(A)"
+    ],
+    "2027-01-18": [
+     "K-SEMQ",
+     "ES-US500",
+     "K-USXNDQ-A(A)",
+     "K-JPX-A(A)",
+     "SCBKEQTG",
+     "SCBGOLD"
+    ],
+    "2027-02-05": [
+     "UOBSGC",
+     "SCBGOLD"
+    ],
+    "2027-02-06": [
+     "UOBSGC"
+    ],
+    "2027-02-07": [
+     "UOBSGC"
+    ],
+    "2027-02-08": [
+     "UOBSGC"
+    ],
+    "2027-02-09": [
+     "UOBSGC"
+    ],
+    "2027-02-10": [
+     "UOBSGC"
+    ],
+    "2027-02-11": [
+     "K-JPX-A(A)",
+     "UOBSGC"
+    ],
+    "2027-02-15": [
+     "K-SEMQ",
+     "ES-US500",
+     "K-USXNDQ-A(A)",
+     "K-JPX-A(A)",
+     "SCBKEQTG",
+     "SCBGOLD"
+    ],
+    "2027-02-22": [
+     "ES-US500",
+     "SCBKEQTG",
+     "SCBGOLD"
+    ],
+    "2027-02-23": [
+     "K-JPX-A(A)"
     ]
    }
   },
@@ -265,6 +440,7 @@
      "SCBINDIA"
     ],
     "2026-12-16": [
+     "BCAP-USL",
      "LHEME-D",
      "SCBS&P500",
      "SCBNK225D",
@@ -299,6 +475,56 @@
      "SCBNK225D",
      "SCBKEQTG",
      "SCBINDIA"
+    ],
+    "2027-01-01": [
+     "LHEME-D",
+     "SCBS&P500",
+     "SCBNK225D",
+     "SCBKEQTG",
+     "SCBINDIA"
+    ],
+    "2027-01-11": [
+     "SCBNK225D"
+    ],
+    "2027-01-18": [
+     "LHEME-D",
+     "SCBS&P500",
+     "K-USXNDQ-A(D)",
+     "K-CHINA-A(D)",
+     "SCBKEQTG",
+     "SCBINDIA",
+     "K-GOLD-A(D)"
+    ],
+    "2027-02-08": [
+     "LHEME-D",
+     "K-CHINA-A(D)",
+     "K-GOLD-A(D)"
+    ],
+    "2027-02-09": [
+     "LHEME-D",
+     "K-CHINA-A(D)"
+    ],
+    "2027-02-11": [
+     "SCBNK225D"
+    ],
+    "2027-02-15": [
+     "LHEME-D",
+     "SCBS&P500",
+     "K-USXNDQ-A(D)",
+     "K-CHINA-A(D)",
+     "SCBKEQTG",
+     "SCBINDIA",
+     "K-GOLD-A(D)"
+    ],
+    "2027-02-22": [
+     "LHEME-D",
+     "SCBS&P500",
+     "SCBNK225D",
+     "SCBKEQTG",
+     "SCBINDIA"
+    ],
+    "2027-02-23": [
+     "SCBNK225D"
     ]
    }
   },
@@ -332,6 +558,8 @@
     ],
     "2026-12-16": [
      "SCBKEQTG",
+     "BCAP-USND100",
+     "B-BHARATA",
      "SCBNK225",
      "SCBS&P500A",
      "LHNUKZ-A",
@@ -390,7 +618,79 @@
      "UOBSGC"
     ],
     "2027-01-01": [
-     "KKP GHC-A"
+     "SCBKEQTG",
+     "SCBNK225",
+     "SCBS&P500A",
+     "ES-EG-A",
+     "ES-GTECH",
+     "LHNUKZ-A",
+     "LHQTUM-A",
+     "KKP GHC-A",
+     "TLDEFENSE",
+     "LHSPACE-A",
+     "UOBSGC"
+    ],
+    "2027-01-11": [
+     "SCBNK225"
+    ],
+    "2027-01-18": [
+     "SCBKEQTG",
+     "SCBS&P500A",
+     "ES-EG-A",
+     "ES-GTECH",
+     "LHNUKZ-A",
+     "LHQTUM-A",
+     "TLDEFENSE",
+     "LHSPACE-A"
+    ],
+    "2027-02-01": [
+     "ES-GTECH",
+     "LHSPACE-A"
+    ],
+    "2027-02-05": [
+     "UOBSGC"
+    ],
+    "2027-02-06": [
+     "UOBSGC"
+    ],
+    "2027-02-07": [
+     "UOBSGC"
+    ],
+    "2027-02-08": [
+     "UOBSGC"
+    ],
+    "2027-02-09": [
+     "UOBSGC"
+    ],
+    "2027-02-10": [
+     "UOBSGC"
+    ],
+    "2027-02-11": [
+     "SCBNK225",
+     "UOBSGC"
+    ],
+    "2027-02-15": [
+     "SCBKEQTG",
+     "SCBS&P500A",
+     "ES-EG-A",
+     "ES-GTECH",
+     "LHNUKZ-A",
+     "LHQTUM-A",
+     "TLDEFENSE",
+     "LHSPACE-A"
+    ],
+    "2027-02-22": [
+     "SCBKEQTG",
+     "SCBNK225",
+     "SCBS&P500A",
+     "ES-EG-A",
+     "ES-GTECH",
+     "LHNUKZ-A",
+     "LHQTUM-A",
+     "LHSPACE-A"
+    ],
+    "2027-02-23": [
+     "SCBNK225"
     ]
    }
   }
