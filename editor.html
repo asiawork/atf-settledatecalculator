@@ -124,7 +124,7 @@ td input{padding:6px 9px;font-size:13.5px;}
         <div><label class="small" for="adj_collateral">หลักประกัน (-2)</label><input type="number" min="0" id="adj_collateral"></div>
         <div><label class="small" for="adj_ats">ATS</label><input type="number" min="0" id="adj_ats"></div>
       </div>
-      <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:18px;"><input type="checkbox" id="incFunds" checked> แสดงชื่อกองทุนที่หยุดในปฏิทิน (ไม่มีสัดส่วนลงทุน)</label>
+      <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:18px;"><input type="checkbox" id="incFunds" checked> แสดงชื่อกองทุนที่หยุดในปฏิทิน และใช้คำนวณ Settlement ทีละกอง (ไม่มีสัดส่วนลงทุน)</label>
     </section>
   </div>
 
@@ -195,18 +195,18 @@ function parseWorkbook(buf){
   if(!hol.length)throw new Error('ชีต fund_holiday_settle ว่าง');
   const hF=findCol(hol[0],'fund'),hS=findCol(hol[0],'settle'),hD=findCol(hol[0],'holiday','date');
   const funds={};
-  hol.forEach(r=>{const f=String(r[hF]||'').trim();if(!f)return;const x=funds[f]=funds[f]||{settle:0,dates:new Set()};
-    const s=parseInt(r[hS],10);if(!isNaN(s))x.settle=Math.max(x.settle,s);const d=normDate(r[hD]);if(d)x.dates.add(d);});
+  hol.forEach(r=>{const f=String(r[hF]||'').trim();if(!f)return;const x=funds[f]=funds[f]||{settle:null,dates:new Set()};
+    const s=parseInt(r[hS],10);if(!isNaN(s))x.settle=Math.max(x.settle??0,s);const d=normDate(r[hD]);if(d)x.dates.add(d);});
   let models=order;
   const sumName=findSheet(wb,'summary');
   if(sumName){const rows=XLSX.utils.sheet_to_json(wb.Sheets[sumName],{header:1,defval:''});const list=[];
     for(let i=1;i<rows.length;i++){const v=String(rows[i][0]||'').trim();if(!v)break;if(modelFunds[v])list.push(v);}
     if(list.length)models=list;}
   const missing=[];let minD='',maxD='';
-  const out=models.map(code=>{let tn=0;const holidays={};
-    modelFunds[code].forEach(f=>{const x=funds[f];if(!x){missing.push(`${f} (${code})`);return;}
-      tn=Math.max(tn,x.settle);x.dates.forEach(d=>{(holidays[d]=holidays[d]||[]).push(f);if(!minD||d<minD)minD=d;if(d>maxD)maxD=d;});});
-    return {code,tn,nFunds:modelFunds[code].length,holidays};});
+  const out=models.map(code=>{let tn=0;const holidays={},fs={};
+    modelFunds[code].forEach(f=>{const x=funds[f];fs[f]=x?x.settle:null;if(!x){missing.push(`${f} (${code})`);return;}
+      tn=Math.max(tn,x.settle??0);x.dates.forEach(d=>{(holidays[d]=holidays[d]||[]).push(f);if(!minD||d<minD)minD=d;if(d>maxD)maxD=d;});});
+    return {code,tn,nFunds:modelFunds[code].length,funds:fs,holidays};});
   const a=minD?new Date(minD+'T00:00:00'):null,b=maxD?new Date(maxD+'T00:00:00'):null;
   return {models:out,missing,coverStart:a?ymd(new Date(a.getFullYear(),a.getMonth(),1)):'',coverEnd:b?ymd(new Date(b.getFullYear(),b.getMonth()+1,0)):''};
 }
@@ -273,6 +273,7 @@ function buildOutput(){
   const inc=$('incFunds').checked;
   return {updated:ymd(new Date()),source:WORK.source||PUBLISHED?.source||'',coverStart:cs,coverEnd:ce,adj,thaiHolidays:parseThai().dates,
     models:WORK.models.map(m=>({code:m.code,name:(m.name||m.code).trim(),tn:m.tn,nFunds:m.nFunds,
+      ...(inc&&m.funds?{funds:m.funds}:{}),
       holidays:Object.fromEntries(Object.keys(m.holidays||{}).sort().map(d=>[d,inc?m.holidays[d]:[]]))}))};
 }
 

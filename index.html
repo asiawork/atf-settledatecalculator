@@ -318,7 +318,7 @@ button,input,select{font:inherit;color:inherit;}
 const DATA_URL='./data.json';
 const FALLBACK_DATA={"updated":"2026-10-15","source":"portfolioweight.xlsx","coverStart":"2026-10-01","coverEnd":"2026-12-31","adj":{"before":1,"after":2,"reduce":0,"close":1,"collateral":0,"ats":1},"thaiHolidays":["2026-06-01","2026-06-03","2026-07-28","2026-07-29","2026-08-12","2026-10-13","2026-10-16","2026-10-23","2026-12-07","2026-12-10","2026-12-31"],"models":[{"code":"SP","name":"FIXEDSP","tn":1,"nFunds":4,"holidays":{}},{"code":"TDP","name":"FIXEDTDP","tn":2,"nFunds":7,"holidays":{}},{"code":"DIP","name":"FIXEDDP","tn":3,"nFunds":8,"holidays":{"2026-10-12":["UGIS-N"],"2026-11-01":["UGIS-N"],"2026-11-11":["UGIS-N"],"2026-11-26":["UGIS-N"],"2026-11-27":["UGIS-N"],"2026-12-24":["UGIS-N"],"2026-12-25":["UGIS-N"],"2026-12-28":["UGIS-N"]}},{"code":"CAA","name":"CAA","tn":5,"nFunds":14,"holidays":{"2026-10-01":["UOBSGC"],"2026-10-02":["UOBSGC"],"2026-10-03":["UOBSGC"],"2026-10-04":["UOBSGC"],"2026-10-05":["UOBSGC"],"2026-10-06":["UOBSGC"],"2026-10-07":["UOBSGC"],"2026-10-12":["BCAP-USL","K-SEMQ","ES-US500","BCAP-USND100","SCBKEQTG","SCBGOLD","MSILVER"],"2026-10-13":["ES-US500","SCBKEQTG","SCBGOLD","MSILVER"],"2026-10-16":["BCAP-USL","BCAP-USND100","SCBKEQTG","SCBGOLD","MSILVER"],"2026-10-19":["UOBSGC"],"2026-10-23":["ES-US500","SCBKEQTG","SCBGOLD","MSILVER"],"2026-11-08":["UOBSGC"],"2026-11-09":["UOBSGC","SCBGOLD"],"2026-11-11":["BCAP-USL","K-SEMQ","ES-US500","BCAP-USND100","SCBKEQTG","SCBGOLD","MSILVER"],"2026-11-25":["BCAP-USL","BCAP-USND100"],"2026-11-26":["BCAP-USL","K-SEMQ","ES-US500","BCAP-USND100","SCBKEQTG","SCBGOLD","MSILVER"],"2026-11-27":["BCAP-USL","BCAP-USND100"],"2026-12-07":["ES-US500","SCBKEQTG","SCBGOLD","MSILVER"],"2026-12-10":["ES-US500","SCBKEQTG","SCBGOLD","MSILVER"],"2026-12-23":["BCAP-USL","BCAP-USND100"],"2026-12-24":["BCAP-USL","BCAP-USND100","UOBSGC","SCBGOLD"],"2026-12-25":["BCAP-USL","K-SEMQ","ES-US500","BCAP-USND100","UOBSGC","SCBKEQTG","SCBGOLD","MSILVER"],"2026-12-30":["BCAP-USL"],"2026-12-31":["BCAP-USL","ES-US500","UOBSGC","SCBKEQTG","SCBGOLD","MSILVER"]}},{"code":"MAA","name":"MAA","tn":5,"nFunds":14,"holidays":{"2026-10-01":["UOBSGC"],"2026-10-02":["UOBSGC"],"2026-10-03":["UOBSGC"],"2026-10-04":["UOBSGC"],"2026-10-05":["UOBSGC"],"2026-10-06":["UOBSGC"],"2026-10-07":["UOBSGC"],"2026-10-12":["BCAP-USL","K-SEMQ","ES-US500","BCAP-USND100","K-USXNDQ-A(A)","K-JPX-A(A)","SCBKEQTG","SCBGOLD","MSILVER"],"2026-10-13":["ES-US500","SCBKEQTG","SCBGOLD","MSILVER"],"2026-10-16":["BCAP-USL","BCAP-USND100","SCBKEQTG","SCBGOLD","MSILVER"],"2026-10-19":["UOBSGC"],"2026-10-23":["ES-US500","SCBKEQTG","SCBGOLD","MSILVER"],"2026-11-03":["K-JPX-A(A)"],"2026-11-08":["UOBSGC"],"2026-11-09":["UOBSGC","SCBGOLD"],"2026-11-11":["BCAP-USL","K-SEMQ","ES-US500","BCAP-USND100","K-USXNDQ-A(A)","K-JPX-A(A)","SCBKEQTG","SCBGOLD","MSILVER"],"2026-11-23":["K-JPX-A(A)"],"2026-11-25":["BCAP-USL","BCAP-USND100"],"2026-11-26":["BCAP-USL","K-SEMQ","ES-US500","BCAP-USND100","K-USXNDQ-A(A)","K-JPX-A(A)","SCBKEQTG","SCBGOLD","MSILVER"],"2026-11-27":["BCAP-USL","BCAP-USND100"],"2026-12-07":["ES-US500","SCBKEQTG","SCBGOLD","MSILVER"],"2026-12-10":["ES-US500","SCBKEQTG","SCBGOLD","MSILVER"],"2026-12-23":["BCAP-USL","BCAP-USND100"],"2026-12-24":["BCAP-USL","BCAP-USND100","UOBSGC","SCBGOLD"],"2026-12-25":["BCAP-USL","K-SEMQ","ES-US500","BCAP-USND100","K-USXNDQ-A(A)","K-JPX-A(A)","UOBSGC","SCBKEQTG","SCBGOLD","MSILVER"],"2026-12-30":["BCAP-USL"],"2026-12-31":["BCAP-USL","ES-US500","UOBSGC","SCBKEQTG","SCBGOLD","MSILVER"]}},{"code":"AAA","name":"AAA","tn":5,"nFunds":13,"holidays":{"2026-10-01":["UOBSGC"],"2026-10-02":["UOBSGC"],"2026-10-03":["UOBSGC"],"2026-10-04":["UOBSGC"],"2026-10-05":["UOBSGC"],"2026-10-06":["UOBSGC"],"2026-10-07":["UOBSGC"],"2026-10-12":["BCAP-USL","K-SEMQ","ES-US500","BCAP-USND100","K-USXNDQ-A(A)","K-JPX-A(A)","SCBKEQTG","SCBGOLD","MSILVER"],"2026-10-13":["ES-US500","SCBKEQTG","SCBGOLD","MSILVER"],"2026-10-16":["BCAP-USL","BCAP-USND100","SCBKEQTG","SCBGOLD","MSILVER"],"2026-10-19":["UOBSGC"],"2026-10-23":["ES-US500","SCBKEQTG","SCBGOLD","MSILVER"],"2026-11-03":["K-JPX-A(A)"],"2026-11-08":["UOBSGC"],"2026-11-09":["UOBSGC","SCBGOLD"],"2026-11-11":["BCAP-USL","K-SEMQ","ES-US500","BCAP-USND100","K-USXNDQ-A(A)","K-JPX-A(A)","SCBKEQTG","SCBGOLD","MSILVER"],"2026-11-23":["K-JPX-A(A)"],"2026-11-25":["BCAP-USL","BCAP-USND100"],"2026-11-26":["BCAP-USL","K-SEMQ","ES-US500","BCAP-USND100","K-USXNDQ-A(A)","K-JPX-A(A)","SCBKEQTG","SCBGOLD","MSILVER"],"2026-11-27":["BCAP-USL","BCAP-USND100"],"2026-12-07":["ES-US500","SCBKEQTG","SCBGOLD","MSILVER"],"2026-12-10":["ES-US500","SCBKEQTG","SCBGOLD","MSILVER"],"2026-12-23":["BCAP-USL","BCAP-USND100"],"2026-12-24":["BCAP-USL","BCAP-USND100","UOBSGC","SCBGOLD"],"2026-12-25":["BCAP-USL","K-SEMQ","ES-US500","BCAP-USND100","K-USXNDQ-A(A)","K-JPX-A(A)","UOBSGC","SCBKEQTG","SCBGOLD","MSILVER"],"2026-12-30":["BCAP-USL"],"2026-12-31":["BCAP-USL","ES-US500","UOBSGC","SCBKEQTG","SCBGOLD","MSILVER"]}},{"code":"DAA","name":"DAA","tn":4,"nFunds":11,"holidays":{"2026-10-01":["K-CHINA-A(D)"],"2026-10-12":["BCAP-USL","LHEME-D","SCBS&P500","K-USXNDQ-A(D)","SCBNK225D","K-CHINA-A(D)","SCBKEQTG","K-GOLD-A(D)","MSILVER"],"2026-10-13":["LHEME-D","SCBS&P500","SCBNK225D","SCBKEQTG","MSILVER"],"2026-10-16":["BCAP-USL","LHEME-D","SCBS&P500","SCBNK225D","SCBKEQTG","MSILVER"],"2026-10-19":["K-CHINA-A(D)"],"2026-10-23":["LHEME-D","SCBS&P500","SCBNK225D","SCBKEQTG","MSILVER"],"2026-11-03":["SCBNK225D"],"2026-11-09":["K-GOLD-A(D)"],"2026-11-11":["BCAP-USL","LHEME-D","SCBS&P500","K-USXNDQ-A(D)","K-CHINA-A(D)","SCBKEQTG","K-GOLD-A(D)","MSILVER"],"2026-11-23":["SCBNK225D"],"2026-11-25":["BCAP-USL"],"2026-11-26":["BCAP-USL","LHEME-D","SCBS&P500","K-USXNDQ-A(D)","K-CHINA-A(D)","SCBKEQTG","K-GOLD-A(D)","MSILVER"],"2026-11-27":["BCAP-USL","LHEME-D"],"2026-12-07":["LHEME-D","SCBS&P500","SCBNK225D","SCBKEQTG","MSILVER"],"2026-12-10":["LHEME-D","SCBS&P500","SCBNK225D","SCBKEQTG","MSILVER"],"2026-12-23":["BCAP-USL"],"2026-12-24":["BCAP-USL","LHEME-D","K-CHINA-A(D)"],"2026-12-25":["BCAP-USL","LHEME-D","SCBS&P500","K-USXNDQ-A(D)","K-CHINA-A(D)","SCBKEQTG","K-GOLD-A(D)","MSILVER"],"2026-12-30":["BCAP-USL"],"2026-12-31":["BCAP-USL","LHEME-D","SCBS&P500","SCBNK225D","SCBKEQTG","MSILVER"]}},{"code":"TCT","name":"TCT","tn":5,"nFunds":15,"holidays":{"2026-10-01":["UOBSGC"],"2026-10-02":["UOBSGC"],"2026-10-03":["UOBSGC"],"2026-10-04":["UOBSGC"],"2026-10-05":["UOBSGC"],"2026-10-06":["UOBSGC"],"2026-10-07":["UOBSGC"],"2026-10-12":["SCBKEQTG","BCAP-USND100","SCBNK225","KKP TECH-H","SCBS&P500A","ES-EG-A","ES-GTECH","LHNUKZ-A","LHQTUM-A","KKP GHC-A","TLDEFENSE","LHSPACE-A"],"2026-10-13":["SCBKEQTG","B-BHARATA","SCBNK225","SCBS&P500A","ES-EG-A","ES-GTECH","LHNUKZ-A","LHQTUM-A","LHSPACE-A"],"2026-10-16":["SCBKEQTG","BCAP-USND100","B-BHARATA","SCBNK225","SCBS&P500A","LHNUKZ-A","LHQTUM-A","LHSPACE-A"],"2026-10-19":["UOBSGC"],"2026-10-23":["SCBKEQTG","B-BHARATA","SCBNK225","SCBS&P500A","ES-EG-A","ES-GTECH","LHNUKZ-A","LHQTUM-A","LHSPACE-A"],"2026-10-26":["B-BHARATA","ES-GTECH","KKP GHC-A","LHSPACE-A"],"2026-11-03":["SCBNK225"],"2026-11-08":["UOBSGC"],"2026-11-09":["UOBSGC"],"2026-11-11":["SCBKEQTG","BCAP-USND100","KKP TECH-H","SCBS&P500A","ES-EG-A","ES-GTECH","LHNUKZ-A","LHQTUM-A","KKP GHC-A","TLDEFENSE","LHSPACE-A"],"2026-11-23":["SCBNK225"],"2026-11-25":["BCAP-USND100"],"2026-11-26":["SCBKEQTG","BCAP-USND100","KKP TECH-H","SCBS&P500A","ES-EG-A","ES-GTECH","LHNUKZ-A","LHQTUM-A","KKP GHC-A","TLDEFENSE","LHSPACE-A"],"2026-11-27":["BCAP-USND100","LHNUKZ-A","LHQTUM-A","KKP GHC-A","LHSPACE-A"],"2026-12-07":["SCBKEQTG","B-BHARATA","SCBNK225","SCBS&P500A","ES-EG-A","ES-GTECH","LHNUKZ-A","LHQTUM-A","LHSPACE-A"],"2026-12-10":["SCBKEQTG","B-BHARATA","SCBNK225","SCBS&P500A","ES-EG-A","ES-GTECH","LHNUKZ-A","LHQTUM-A","LHSPACE-A"],"2026-12-23":["BCAP-USND100"],"2026-12-24":["BCAP-USND100","ES-EG-A","LHNUKZ-A","LHQTUM-A","KKP GHC-A","LHSPACE-A","UOBSGC"],"2026-12-25":["SCBKEQTG","BCAP-USND100","B-BHARATA","KKP TECH-H","SCBS&P500A","ES-EG-A","ES-GTECH","LHNUKZ-A","LHQTUM-A","KKP GHC-A","TLDEFENSE","LHSPACE-A","UOBSGC"],"2026-12-28":["B-BHARATA","ES-EG-A","ES-GTECH","KKP GHC-A","LHSPACE-A"],"2026-12-29":["B-BHARATA","ES-GTECH","LHSPACE-A"],"2026-12-31":["SCBKEQTG","B-BHARATA","SCBNK225","SCBS&P500A","ES-EG-A","ES-GTECH","LHNUKZ-A","LHQTUM-A","LHSPACE-A","UOBSGC"]}}]};
 
-let SETTINGS={models:{},names:{},adj:{},refDate:'',thaiHolidays:[],modelHolidays:{},holidayFunds:{},coverStart:null,coverEnd:null};
+let SETTINGS={models:{},names:{},adj:{},refDate:'',thaiHolidays:[],modelHolidays:{},holidayFunds:{},funds:{},coverStart:null,coverEnd:null};
 // txn = รายการขาย (reduce | close | reduceAll) · swTxn = สับเปลี่ยน (reduce | reduceAll เฉพาะ FIXEDSP)
 const S={action:'sell',known:'send',model:'',dest:'',txn:'reduce',swTxn:'reduce',acct:'collateral',cutoff:'before',date:''};
 const $=id=>document.getElementById(id);
@@ -341,6 +341,7 @@ function applyData(d,isFallback){
     SETTINGS.models[m.code]=Number(m.tn)||0;
     SETTINGS.names[m.code]=m.name||m.code;
     SETTINGS.holidayFunds[m.code]=m.holidays||{};
+    SETTINGS.funds[m.code]=m.funds||null;
     SETTINGS.modelHolidays[m.code]=Object.keys(m.holidays||{}).sort();
   });
   SETTINGS.adj={before:1,after:2,reduce:0,close:1,collateral:0,ats:1,...(d.adj||{})};
@@ -373,24 +374,46 @@ function subtractBusinessDays(start,days,set){let d=new Date(start),s=0;while(s<
 function buildCombined(model){const s=new Set(SETTINGS.thaiHolidays);(SETTINGS.modelHolidays[model]||[]).forEach(d=>s.add(d));return s;}
 function shiftToBusinessDay(d,thaiSet){const x=new Date(d);while(isWeekend(x)||thaiSet.has(toDateStr(x)))x.setDate(x.getDate()+1);return x;}
 
-// ── กติกาช่วง IC Request → Transaction Date ─────────────────────────────
-// 1) นับเฉพาะวันทำการไทย (+1 ก่อน 15:00 / +2 หลัง 15:00)
-// 2) ถ้า Transaction Date ตรงวันหยุดของบางกองทุนในโมเดล: กองทุนที่ไม่ติดวันหยุดทำรายการวันนั้นก่อน
-//    กองทุนที่ติดวันหยุดทำรายการวันทำการถัดไปที่เปิด (txnLast)
-// 3) Settlement นับจากวันที่กองทุนสุดท้ายทำรายการ (txnLast) ข้ามทั้งวันหยุดไทยและวันหยุดกองทุน (แบบเดิม)
+// ── กติกาช่วง IC Request → Transaction Date → Settlement ────────────────
+// 1) IC Request → Transaction Date (T) นับเฉพาะวันทำการไทย (+1 ก่อน 15:00 / +2 หลัง 15:00)
+// 2) คิดทีละกองทุน: กองที่หยุดวัน T ทำรายการวันถัดไปที่กองนั้นเปิด
+//    แล้วนับ T+N ของกองนั้น (+ วันปิดบัญชี/ATS) ข้ามวันหยุดไทย + วันหยุดของกองนั้นเท่านั้น
+// 3) Settlement ของโมเดล = วันที่ช้าที่สุดของทุกกอง
+//    (data.json เก่าที่ไม่มี T+N รายกอง ใช้วิธีเดิม: วันหยุดรวมทุกกอง + T+N สูงสุดของโมเดล)
 function nextOpen(d,set){const x=new Date(d);while(isWeekend(x)||set.has(toDateStr(x)))x.setDate(x.getDate()+1);return x;}
-function txnFrom(ic,days,src,thaiSet){
-  const t=addBusinessDays(ic,days,thaiSet);
-  return {txn:t,txnLast:nextOpen(t,src)};
+// รายการกองทุนของโมเดล: [{name, tn, set}] — set = วันหยุดไทย + วันหยุดของกองนั้น
+function fundPlans(model,thaiSet){
+  const f=SETTINGS.funds[model];
+  if(!f||!Object.keys(f).length)return null;
+  const hol=SETTINGS.holidayFunds[model]||{},mt=SETTINGS.models[model];
+  return Object.keys(f).map(name=>{
+    const set=new Set(thaiSet);
+    Object.keys(hol).forEach(d=>{if((hol[d]||[]).includes(name))set.add(d);});
+    return {name,tn:Number.isFinite(f[name])?f[name]:mt,set};
+  });
+}
+// ic + days → {txn, txnLast, settle, slow}; extra = วันที่บวกเพิ่มจาก T+N (ปิดบัญชี/ATS)
+function settleFrom(ic,days,ctx){
+  const txn=addBusinessDays(ic,days,ctx.thaiSet);
+  if(!ctx.plans){
+    const txnLast=nextOpen(txn,ctx.src);
+    return {txn,txnLast,settle:addBusinessDays(txnLast,ctx.tn+ctx.extra,ctx.src)};
+  }
+  let txnLast=txn,settle=null,slow=[];
+  ctx.plans.forEach(p=>{
+    const t=nextOpen(txn,p.set),s=addBusinessDays(t,p.tn+ctx.extra,p.set);
+    if(t>txnLast)txnLast=t;
+    if(!settle||s>settle){settle=s;slow=[p.name];}else if(+s===+settle)slow.push(p.name);
+  });
+  return {txn,txnLast,settle,slow};
 }
 // วันส่ง IC Request ย้อนกลับ = วันทำการไทยวันล่าสุดที่ส่งแล้วยังได้ Settlement ไม่เกินวันที่ต้องการ
-function latestIC(target,days,total,src,thaiSet){
+function latestIC(target,days,ctx){
   let d=new Date(target);
   for(let i=0;i<90;i++){
     d.setDate(d.getDate()-1);
-    if(isWeekend(d)||thaiSet.has(toDateStr(d)))continue;
-    const t=txnFrom(d,days,src,thaiSet);
-    if(addBusinessDays(t.txnLast,total,src)<=target)return new Date(d);
+    if(isWeekend(d)||ctx.thaiSet.has(toDateStr(d)))continue;
+    if(settleFrom(d,days,ctx).settle<=target)return new Date(d);
   }
   return null;
 }
@@ -412,15 +435,17 @@ function compute(){
   const r={mode:M,input,txnType:curTxn()};
   const sw=M==='wealth'||M==='wealthrev';
   // สับเปลี่ยน = เข้าบัญชีหลักประกันเสมอ (FIXEDSP เลือก ลดเงินทั้งหมด ได้)
-  const total=SETTINGS.models[S.model]+(sw?txnAdj(r.txnType)+A.collateral:txnAdj(S.txn)+(S.acct==='collateral'?A.collateral:atsAdj(S.model,S.txn)));
+  const extra=sw?txnAdj(r.txnType)+A.collateral:txnAdj(S.txn)+(S.acct==='collateral'?A.collateral:atsAdj(S.model,S.txn));
+  const total=SETTINGS.models[S.model]+extra;
   r.total=total;
-  const setTxn=t=>{r.txn=t.txn;r.txnLast=t.txnLast;
+  const ctx={thaiSet,src,tn:SETTINGS.models[S.model],extra,plans:fundPlans(S.model,thaiSet)};
+  const setTxn=t=>{r.txn=t.txn;r.txnLast=t.txnLast;r.slow=t.slow;
     if(toDateStr(t.txn)!==toDateStr(t.txnLast))r.txnFunds=(SETTINGS.holidayFunds[S.model]||{})[toDateStr(t.txn)]||[];};
   if(M==='forward'||M==='wealth'){
     r.ic=shiftToBusinessDay(input,thaiSet);
     r.shifted=toDateStr(r.ic)!==toDateStr(input);
-    setTxn(txnFrom(r.ic,cutoffDays,src,thaiSet));
-    r.settle=addBusinessDays(r.txnLast,total,src);
+    const t=settleFrom(r.ic,cutoffDays,ctx);
+    setTxn(t);r.settle=t.settle;
     if(M==='wealth')r.invest=addBusinessDays(r.settle,1,thaiSet);
   }else{
     if(M==='reverse'){r.settle=input;}
@@ -429,9 +454,9 @@ function compute(){
       r.shifted=toDateStr(r.invest)!==toDateStr(input);
       r.settle=subtractBusinessDays(r.invest,1,thaiSet);
     }
-    r.ic=latestIC(r.settle,A.before,total,src,thaiSet);
-    r.icAfter=latestIC(r.settle,A.after,total,src,thaiSet);
-    setTxn(txnFrom(r.ic,A.before,src,thaiSet));
+    r.ic=latestIC(r.settle,A.before,ctx);
+    r.icAfter=latestIC(r.settle,A.after,ctx);
+    if(r.ic)setTxn(settleFrom(r.ic,A.before,ctx));
     // วันส่ง IC ที่แนะนำผ่านไปแล้วหรือยัง (เทียบเวลาเครื่องผู้ใช้: ก่อน 15:00 ยังส่งวันนี้ได้)
     const now=new Date(),t=toDateStr(now),icS=toDateStr(r.ic),aS=r.icAfter?toDateStr(r.icAfter):'';
     r.icPassed=!(icS>t||(icS===t&&now.getHours()<15))&&!(aS>=t);
@@ -666,7 +691,7 @@ function footHtml(){
   const rd=SETTINGS.refDate?` ณ เดือน ${fmtMonth(new Date(SETTINGS.refDate+'T00:00:00'))}`:'';
   return `<div class="foot"><strong>หมายเหตุ</strong><ul>
     <li>อ้างอิง Settlement Date และวันหยุดกองทุน จากสัดส่วนกองทุนในแต่ละโมเดล${rd}</li>
-    <li>คำนวณจากกองทุนที่มี Settlement Date สูงสุดในแต่ละโมเดล</li>
+    <li>${SETTINGS.funds[S.model]?'คำนวณทีละกองทุนตาม Settlement Date และวันหยุดของแต่ละกอง แล้วใช้วันที่ได้รับเงินช้าที่สุด':'คำนวณจากกองทุนที่มี Settlement Date สูงสุดในแต่ละโมเดล'}</li>
     <li>ผลลัพธ์จริงอาจคลาดเคลื่อนได้จากการปรับสัดส่วนกองทุน หรือเงื่อนไขการข้ามวันหยุดต่างประเทศที่แตกต่างกันไปในแต่ละ บลจ.</li>
     <li><b>ข้อมูลเป็นเพียงการประมาณการ แนะนำตรวจสอบวัน Settlement จริงในระบบ FundConnext หลังจากระบบส่งคำสั่งเรียบร้อยแล้ว</b></li></ul></div>`;
 }
