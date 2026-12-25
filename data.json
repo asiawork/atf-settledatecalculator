@@ -31,6 +31,12 @@
    "name": "FIXEDSP",
    "tn": 1,
    "nFunds": 4,
+   "funds": {
+    "KKP CASH": 1,
+    "KKP PLUS": 1,
+    "KFSMART-A": 1,
+    "KKP S-PLUS": 1
+   },
    "holidays": {}
   },
   {
@@ -38,6 +44,14 @@
    "name": "FIXEDTDP",
    "tn": 2,
    "nFunds": 6,
+   "funds": {
+    "KKP PLUS": 1,
+    "KFSMART-A": 1,
+    "KKP CASH": 1,
+    "KKP S-PLUS": 1,
+    "KFAFIX-A": 2,
+    "KKP ACT FIXED": 2
+   },
    "holidays": {}
   },
   {
@@ -45,6 +59,15 @@
    "name": "FIXEDDP",
    "tn": 3,
    "nFunds": 7,
+   "funds": {
+    "KKP PLUS": 1,
+    "KKP CASH": 1,
+    "KKP S-PLUS": 1,
+    "B-STPLUS": 1,
+    "KFAFIX-A": 2,
+    "KKP ACT FIXED": 2,
+    "UGIS-N": 3
+   },
    "holidays": {
     "2026-12-24": [
      "UGIS-N"
@@ -71,6 +94,22 @@
    "name": "CAA",
    "tn": 5,
    "nFunds": 14,
+   "funds": {
+    "KKP S-PLUS": 1,
+    "B-STPLUS": 1,
+    "KFSMART-A": 1,
+    "BCAP-USL": 2,
+    "KFAFIX-A": 2,
+    "KKP ACT FIXED": 2,
+    "KT-SET50-A": 2,
+    "K-SEMQ": 4,
+    "ES-US500": 3,
+    "BCAP-USND100": 3,
+    "UOBSGC": 5,
+    "SCBKEQTG": 2,
+    "B-BHARATA": 4,
+    "SCBGOLD": 3
+   },
    "holidays": {
     "2026-12-07": [
      "ES-US500",
@@ -180,6 +219,22 @@
    "name": "MAA",
    "tn": 5,
    "nFunds": 14,
+   "funds": {
+    "KKP S-PLUS": 1,
+    "BCAP-USL": 2,
+    "KKP ACT FIXED": 2,
+    "BTK": 2,
+    "KT-SET50-A": 2,
+    "K-SEMQ": 4,
+    "ES-US500": 3,
+    "BCAP-USND100": 3,
+    "K-USXNDQ-A(A)": 3,
+    "K-JPX-A(A)": 3,
+    "UOBSGC": 5,
+    "SCBKEQTG": 2,
+    "B-BHARATA": 4,
+    "SCBGOLD": 3
+   },
    "holidays": {
     "2026-12-07": [
      "ES-US500",
@@ -302,6 +357,21 @@
    "name": "AAA",
    "tn": 5,
    "nFunds": 13,
+   "funds": {
+    "KKP S-PLUS": 1,
+    "BCAP-USL": 2,
+    "BTK": 2,
+    "KT-SET50-A": 2,
+    "K-SEMQ": 4,
+    "ES-US500": 3,
+    "BCAP-USND100": 3,
+    "K-USXNDQ-A(A)": 3,
+    "K-JPX-A(A)": 3,
+    "UOBSGC": 5,
+    "SCBKEQTG": 2,
+    "B-BHARATA": 4,
+    "SCBGOLD": 3
+   },
    "holidays": {
     "2026-12-07": [
      "ES-US500",
@@ -424,6 +494,19 @@
    "name": "DAA",
    "tn": 4,
    "nFunds": 11,
+   "funds": {
+    "KKP S-PLUS": 1,
+    "BCAP-USL": 2,
+    "BSIRICG": 2,
+    "LHEME-D": 4,
+    "SCBS&P500": 2,
+    "K-USXNDQ-A(D)": 3,
+    "SCBNK225D": 3,
+    "K-CHINA-A(D)": 4,
+    "SCBKEQTG": 2,
+    "SCBINDIA": 2,
+    "K-GOLD-A(D)": 2
+   },
    "holidays": {
     "2026-12-07": [
      "LHEME-D",
@@ -533,6 +616,23 @@
    "name": "TCT",
    "tn": 5,
    "nFunds": 15,
+   "funds": {
+    "SCBKEQTG": 2,
+    "BCAP-USND100": 3,
+    "B-BHARATA": 4,
+    "SCBNK225": 3,
+    "KT-SET50-A": 2,
+    "KKP TECH-H": 2,
+    "SCBS&P500A": 2,
+    "ES-EG-A": 4,
+    "ES-GTECH": 4,
+    "LHNUKZ-A": 2,
+    "LHQTUM-A": 2,
+    "KKP GHC-A": 4,
+    "TLDEFENSE": 2,
+    "LHSPACE-A": 4,
+    "UOBSGC": 5
+   },
    "holidays": {
     "2026-12-07": [
      "SCBKEQTG",
